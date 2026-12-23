@@ -40,7 +40,7 @@ good instead of vibes-checking three examples and calling it done.
 ## Roadmap
 
 - [x] Scaffold + health endpoint
-- [ ] Ticket schema + sample dataset
+- [x] Ticket schema + sample dataset
 - [ ] Classification node (structured LLM output)
 - [ ] Routing + draft-reply nodes
 - [ ] Confidence gate + escalation path
@@ -50,4 +50,7 @@ good instead of vibes-checking three examples and calling it done.
 
 ## Status
 
-Week 1: scaffolding. The interesting commits start next.
+Schema and sample dataset done: `app/tickets.py` locks the allowed answers
+(category, priority, sentiment, queue, escalate) and `data/sample_tickets.jsonl`
+holds 12 labeled tickets to grade against (billing 5, technical 3, account 2,
+general 2; 4 escalate). Next: the classification node that fills the form.
