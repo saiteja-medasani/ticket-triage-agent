@@ -1,16 +1,15 @@
-from app.tickets import category, Priority, Sentiment, Queue, Ticket, TicketAnswers;
+from app.tickets import Category, Priority, Sentiment, Queue, Ticket, TicketAnswers
 
-def classify (ticket, ticketAnswers)
-docstring = "";
 
-if (charge, invoice, refund)
-category = billing;
+def classify(ticket: Ticket) -> TicketAnswers:
+    """Fill the answer form for one ticket."""
+    text = (ticket.subject + " " + ticket.body).lower()
 
-if (technical ="outages","errors","system being down")
-category = technical
-
-if (account = "passwords";"locked out";"login")
-category = account;
-
-if(general)
-category - general;
+    if any(word in text for word in ["charge", "invoice", "refund"]):
+        category = Category.BILLING
+    elif any(word in text for word in ["outage", "error", "down"]):
+        category = Category.TECHNICAL
+    elif any(word in text for word in ["password", "locked out", "login"]):
+        category = Category.ACCOUNT
+    else:
+        category = Category.GENERAL
